@@ -133,7 +133,6 @@
             </form>
         </div>
     </section>
-
     <!-- ==================== APLIKASI UTAMA (DASHBOARD MULTI-USER) ==================== -->
     <div id="app-section" class="hidden flex-1 flex flex-col">
         <!-- Top Navbar -->
@@ -224,7 +223,7 @@
                         <i class="fa-regular fa-calendar-check"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Hari Kerja Tercatat</p>
+                        <p class="text-xs font-medium text-slate-500">Hari Tercatat</p>
                         <p class="text-2xl font-bold text-slate-900 mt-0.5"><span id="stat-days">0</span> <span class="text-xs font-normal text-slate-400">Hari</span></p>
                     </div>
                 </div>
@@ -234,7 +233,7 @@
                         <i class="fa-regular fa-images"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Total Screenshot Terunggah</p>
+                        <p class="text-xs font-medium text-slate-500">Slot Terisi / Libur</p>
                         <p class="text-2xl font-bold text-slate-900 mt-0.5"><span id="stat-screenshots">0</span> <span id="stat-target" class="text-xs font-normal text-slate-400">/ 0 Slot</span></p>
                     </div>
                 </div>
@@ -262,8 +261,9 @@
                         <h2 class="text-base font-bold text-slate-800">Matriks Arsip Absensi Bulanan</h2>
                         <p class="text-xs text-slate-500">Klik pada foto thumbnail untuk melihat bukti resolusi penuh, mengunduh, atau mengedit slot.</p>
                     </div>
-                    <div class="flex items-center gap-3 text-xs text-slate-600">
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
                         <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Lengkap</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Libur / Off Day</span>
                         <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 border border-slate-300 inline-block"></span> Kosong</span>
                     </div>
                 </div>
@@ -302,7 +302,7 @@
                         <i class="fa-regular fa-folder-open"></i>
                     </div>
                     <h3 class="text-sm font-bold text-slate-800">Belum Ada Arsip di Periode Ini</h3>
-                    <p class="text-xs text-slate-500 max-w-md mx-auto mt-1 mb-4">Mulai unggah bukti screenshot absensi berangkat dan pulang dari ke-3 sistem Anda untuk bulan ini.</p>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto mt-1 mb-4">Mulai unggah bukti screenshot absensi atau tandai hari libur / off day untuk ke-3 sistem Anda pada bulan ini.</p>
                     <button type="button" onclick="openInputModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition">
                         + Tambah Absensi Hari Ini
                     </button>
@@ -310,7 +310,6 @@
             </div>
         </main>
     </div>
-
     <!-- ==================== MODAL INPUT / EDIT ABSENSI HARIAN (MATRIKS 6 SLOT) ==================== -->
     <div id="input-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden fade-in my-auto">
@@ -318,7 +317,7 @@
             <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                 <div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">Input Dokumentasi Absensi Harian</h3>
-                    <p class="text-xs text-slate-500">Lengkapi bukti screenshot untuk ke-3 sistem (Berangkat & Pulang). Gambar otomatis dikompresi.</p>
+                    <p class="text-xs text-slate-500">Unggah bukti screenshot atau pilih opsi <strong>Libur / Off Day</strong> pada tiap sistem agar tidak ada slot kosong.</p>
                 </div>
                 <button type="button" onclick="closeInputModal()" class="w-9 h-9 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -333,15 +332,20 @@
                         <label for="input-date" class="text-xs font-bold text-indigo-950 uppercase tracking-wider">Tanggal Absensi:</label>
                         <input type="date" id="input-date" class="px-3.5 py-2 text-sm font-semibold bg-white border border-indigo-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-800">
                     </div>
-                    <p class="text-xs text-indigo-700"><i class="fa-solid fa-circle-info mr-1"></i> Anda dapat menyimpan sebagian dulu (misal: Berangkat pagi) lalu melengkapi Pulang di sore hari.</p>
+                    <p class="text-xs text-indigo-700"><i class="fa-solid fa-circle-info mr-1"></i> Setiap sistem bisa diatur sendiri antara upload bukti atau <strong>Libur / Off Day</strong>.</p>
                 </div>
 
                 <!-- Baris 1: ABSENSI BERANGKAT -->
                 <div>
-                    <div class="flex items-center gap-2 mb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold flex items-center gap-1.5">
                             <i class="fa-solid fa-sun text-amber-500"></i> 1. ABSENSI BERANGKAT (MASUK)
                         </span>
+                        <button type="button" onclick="toggleSectionOffDay('in')"
+                            class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold transition flex items-center gap-1">
+                            <i class="fa-solid fa-umbrella-beach text-amber-600"></i>
+                            <span>Tandai / Batal Libur Semua Berangkat</span>
+                        </button>
                     </div>
                     <div id="slots-in-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <!-- 3 Kartu Sistem Berangkat dirender via JS -->
@@ -350,10 +354,15 @@
 
                 <!-- Baris 2: ABSENSI PULANG -->
                 <div class="pt-2 border-t border-slate-200">
-                    <div class="flex items-center gap-2 mb-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold flex items-center gap-1.5">
                             <i class="fa-solid fa-moon text-indigo-600"></i> 2. ABSENSI PULANG
                         </span>
+                        <button type="button" onclick="toggleSectionOffDay('out')"
+                            class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold transition flex items-center gap-1">
+                            <i class="fa-solid fa-umbrella-beach text-amber-600"></i>
+                            <span>Tandai / Batal Libur Semua Pulang</span>
+                        </button>
                     </div>
                     <div id="slots-out-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <!-- 3 Kartu Sistem Pulang dirender via JS -->
@@ -374,7 +383,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL PREVIEW SCREENSHOT RESOLUSI PENUH ==================== -->
+    <!-- ==================== MODAL PREVIEW SCREENSHOT / LIBUR ==================== -->
     <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden fade-in flex flex-col max-h-[90vh]">
             <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
@@ -386,7 +395,7 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="p-4 bg-slate-900 flex-1 overflow-auto flex items-center justify-center min-h-[280px]">
+            <div id="preview-media-box" class="p-4 bg-slate-900 flex-1 overflow-auto flex items-center justify-center min-h-[280px]">
                 <img id="preview-image" src="" alt="Preview Bukti Absensi" class="max-h-[62vh] w-auto object-contain rounded-lg shadow-lg">
             </div>
             <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -450,14 +459,13 @@
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
             <h4 class="text-base font-bold text-slate-900">Hapus Arsip Tanggal Ini?</h4>
-            <p id="confirm-text" class="text-xs text-slate-500 mt-1 mb-5">Semua 6 slot screenshot pada tanggal tersebut akan dihapus permanen.</p>
+            <p id="confirm-text" class="text-xs text-slate-500 mt-1 mb-5">Semua 6 slot dokumentasi pada tanggal tersebut akan dihapus permanen.</p>
             <div class="flex items-center justify-center gap-2.5">
                 <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Batal</button>
                 <button type="button" id="btn-confirm-yes" class="flex-1 py-2.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl">Ya, Hapus</button>
             </div>
         </div>
     </div>
-
     <!-- ==================== SCRIPT FIREBASE & LOGIKA APLIKASI ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -516,6 +524,11 @@
             { key: 'out_2', type: 'out', sysIndex: 2 },
             { key: 'out_3', type: 'out', sysIndex: 3 }
         ];
+
+        function isSlotCompleted(slotData) {
+            if (!slotData) return false;
+            return Boolean(slotData.image) || Boolean(slotData.isOffDay);
+        }
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -638,13 +651,7 @@
                 showToast('Berhasil masuk ke ruang arsip Anda!', 'success');
             } catch (err) {
                 console.error(err);
-                let msg = 'Gagal masuk: Periksa kembali email & kata sandi Anda.';
-                if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-                    msg = 'Email atau kata sandi tidak sesuai.';
-                } else if (err.code === 'auth/too-many-requests') {
-                    msg = 'Terlalu banyak percobaan gagal. Coba beberapa saat lagi.';
-                }
-                showToast(msg, 'error');
+                showToast('Gagal masuk: Periksa kembali email & kata sandi Anda.', 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<span>Masuk ke Ruang Arsip</span><i class="fa-solid fa-arrow-right"></i>';
@@ -680,7 +687,6 @@
                 console.error(err);
                 let msg = 'Gagal mendaftar akun baru.';
                 if (err.code === 'auth/email-already-in-use') msg = 'Email sudah terdaftar. Silakan masuk.';
-                else if (err.code === 'auth/weak-password') msg = 'Kata sandi minimal 6 karakter.';
                 showToast(msg, 'error');
             } finally {
                 btn.disabled = false;
@@ -814,19 +820,19 @@
             const emptyState = document.getElementById('empty-state');
 
             const totalDays = records.length;
-            let totalUploaded = 0;
+            let totalCompleted = 0;
             records.forEach(rec => {
                 SLOT_KEYS.forEach(s => {
-                    if (rec.slots && rec.slots[s.key] && rec.slots[s.key].image) {
-                        totalUploaded++;
+                    if (rec.slots && isSlotCompleted(rec.slots[s.key])) {
+                        totalCompleted++;
                     }
                 });
             });
             const totalTarget = totalDays * 6;
-            const percentage = totalTarget > 0 ? Math.round((totalUploaded / totalTarget) * 100) : 0;
+            const percentage = totalTarget > 0 ? Math.round((totalCompleted / totalTarget) * 100) : 0;
 
             document.getElementById('stat-days').textContent = totalDays;
-            document.getElementById('stat-screenshots').textContent = totalUploaded;
+            document.getElementById('stat-screenshots').textContent = totalCompleted;
             document.getElementById('stat-target').textContent = `/ ${totalTarget} Slot`;
             document.getElementById('stat-percentage').textContent = `${percentage}%`;
             document.getElementById('stat-progress-bar').style.width = `${percentage}%`;
@@ -856,6 +862,18 @@
                                     <span class="text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
                                         <i class="fa-solid fa-check-circle"></i> Tersimpan
                                     </span>
+                                </div>
+                            </td>
+                        `;
+                    }
+                    if (data && data.isOffDay) {
+                        return `
+                            <td class="p-2 border-r border-slate-200 align-middle text-center">
+                                <div onclick="openPreviewModal('${rec.date}', '${slotKey}')"
+                                    class="cursor-pointer inline-flex flex-col items-center justify-center bg-amber-50 hover:bg-amber-100/80 border border-amber-300 rounded-xl p-2 transition w-full max-w-[115px] h-20">
+                                    <i class="fa-solid fa-umbrella-beach text-amber-600 text-sm mb-1"></i>
+                                    <span class="text-[10px] font-bold text-amber-900">LIBUR / OFF</span>
+                                    <span class="text-[9px] text-amber-700 truncate max-w-full mt-0.5">${data.note || 'Off Day'}</span>
                                 </div>
                             </td>
                         `;
@@ -900,7 +918,7 @@
             }).join('');
         }
 
-        // ==================== MODAL INPUT / EDIT HARIAN (6 SLOT) ====================
+        // ==================== MODAL INPUT / EDIT HARIAN (6 SLOT + LIBUR / OFF DAY) ====================
         window.openInputModal = (dateStr = null) => {
             const targetDate = dateStr || getTodayDateString();
             const dateInput = document.getElementById('input-date');
@@ -922,14 +940,56 @@
             const existing = allAttendanceRecords[dateStr]?.slots || {};
             draftSlots = {};
             SLOT_KEYS.forEach(s => {
-                draftSlots[s.key] = existing[s.key] ? { ...existing[s.key] } : {
-                    time: getCurrentTimeString(),
-                    note: '',
-                    image: ''
-                };
+                draftSlots[s.key] = existing[s.key]
+                    ? {
+                        time: existing[s.key].time || '',
+                        note: existing[s.key].note || '',
+                        image: existing[s.key].image || '',
+                        isOffDay: Boolean(existing[s.key].isOffDay)
+                    }
+                    : {
+                        time: getCurrentTimeString(),
+                        note: '',
+                        image: '',
+                        isOffDay: false
+                    };
             });
             renderSlotCards();
         }
+
+        window.toggleSlotOffDay = (slotKey) => {
+            const slot = draftSlots[slotKey];
+            if (!slot) return;
+            const nextOff = !slot.isOffDay;
+            slot.isOffDay = nextOff;
+            if (nextOff) {
+                slot.image = '';
+                if (!slot.note) slot.note = 'Libur / Off Day';
+            } else {
+                if (slot.note === 'Libur / Off Day') slot.note = '';
+                if (!slot.time) slot.time = getCurrentTimeString();
+            }
+            renderSlotCards();
+        };
+
+        window.toggleSectionOffDay = (sectionType) => {
+            const targetSlots = SLOT_KEYS.filter(s => s.type === sectionType).map(s => s.key);
+            const allAreOff = targetSlots.every(k => draftSlots[k]?.isOffDay);
+            const nextOff = !allAreOff;
+
+            targetSlots.forEach(k => {
+                if (!draftSlots[k]) return;
+                draftSlots[k].isOffDay = nextOff;
+                if (nextOff) {
+                    draftSlots[k].image = '';
+                    if (!draftSlots[k].note) draftSlots[k].note = 'Libur / Off Day';
+                } else {
+                    if (draftSlots[k].note === 'Libur / Off Day') draftSlots[k].note = '';
+                    if (!draftSlots[k].time) draftSlots[k].time = getCurrentTimeString();
+                }
+            });
+            renderSlotCards();
+        };
 
         function renderSlotCards() {
             const inContainer = document.getElementById('slots-in-container');
@@ -940,21 +1000,45 @@
             SLOT_KEYS.forEach(s => {
                 const sysName = userProfile[`sys${s.sysIndex}`] || `Sistem ${s.sysIndex}`;
                 const slotData = draftSlots[s.key];
+                const isOff = Boolean(slotData.isOffDay);
                 const hasImage = Boolean(slotData.image);
 
+                const borderClass = isOff
+                    ? 'border-amber-300 bg-amber-50/30'
+                    : hasImage
+                        ? 'border-emerald-300 bg-emerald-50/20'
+                        : 'border-slate-200 bg-white';
+
                 const card = document.createElement('div');
-                card.className = `p-3.5 rounded-xl border ${hasImage ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'} shadow-xs flex flex-col gap-2.5`;
+                card.className = `p-3.5 rounded-xl border ${borderClass} shadow-xs flex flex-col gap-2.5`;
                 card.innerHTML = `
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-bold text-slate-800 truncate">${sysName}</span>
-                        ${hasImage 
-                            ? `<button type="button" onclick="clearDraftSlot('${s.key}')" class="text-[11px] text-rose-600 hover:underline font-medium">Hapus Foto</button>`
-                            : `<span class="text-[10px] text-slate-400">Wajib diisi</span>`
-                        }
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="toggleSlotOffDay('${s.key}')"
+                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold border transition flex items-center gap-1 ${
+                                    isOff
+                                        ? 'bg-amber-500 text-white border-amber-600'
+                                        : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
+                                }">
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                                <span>${isOff ? 'Libur Aktif' : 'Libur / Off'}</span>
+                            </button>
+                            ${!isOff && hasImage
+                                ? `<button type="button" onclick="clearDraftSlot('${s.key}')" class="text-[11px] text-rose-600 hover:underline font-medium">Hapus Foto</button>`
+                                : ''
+                            }
+                        </div>
                     </div>
 
                     <div class="relative">
-                        ${hasImage ? `
+                        ${isOff ? `
+                            <div class="w-full h-32 border-2 border-dashed border-amber-300 bg-amber-50/70 rounded-lg flex flex-col items-center justify-center p-3 text-center">
+                                <i class="fa-solid fa-umbrella-beach text-2xl text-amber-500 mb-1.5"></i>
+                                <span class="text-xs font-bold text-amber-900">Hari Libur / Off Day</span>
+                                <span class="text-[10px] text-amber-700 mt-0.5">Tidak perlu unggah screenshot untuk sistem ini</span>
+                            </div>
+                        ` : hasImage ? `
                             <div class="relative w-full h-32 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 group">
                                 <img src="${slotData.image}" class="w-full h-full object-contain">
                                 <label class="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-semibold cursor-pointer">
@@ -966,7 +1050,7 @@
                             <label class="w-full h-32 border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/30 rounded-lg flex flex-col items-center justify-center cursor-pointer transition p-3 text-center">
                                 <i class="fa-solid fa-cloud-arrow-up text-xl text-indigo-500 mb-1.5"></i>
                                 <span class="text-xs font-semibold text-slate-700">Pilih / Unggah Screenshot</span>
-                                <span class="text-[10px] text-slate-400 mt-0.5">JPG, PNG, WEBP (Auto-Kompres)</span>
+                                <span class="text-[10px] text-slate-400 mt-0.5">Atau klik tombol <strong>Libur / Off</strong> di atas</span>
                                 <input type="file" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, '${s.key}')">
                             </label>
                         `}
@@ -979,8 +1063,8 @@
                                 class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
                         </div>
                         <div class="col-span-3">
-                            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Catatan (Opsional)</label>
-                            <input type="text" value="${slotData.note || ''}" placeholder="Misal: Tepat waktu / WFA" onchange="updateDraftField('${s.key}', 'note', this.value)"
+                            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Catatan / Keterangan</label>
+                            <input type="text" value="${slotData.note || ''}" placeholder="${isOff ? 'Misal: Libur Nasional / Off' : 'Misal: Tepat waktu / WFA'}" onchange="updateDraftField('${s.key}', 'note', this.value)"
                                 class="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-indigo-500 outline-none">
                         </div>
                     </div>
@@ -990,12 +1074,12 @@
                 else outContainer.appendChild(card);
             });
         }
-
         window.handleSlotFileUpload = async (event, slotKey) => {
             const file = event.target.files[0];
             if (!file) return;
             try {
                 const compressedBase64 = await compressImageFile(file, 450, 0.72);
+                draftSlots[slotKey].isOffDay = false;
                 draftSlots[slotKey].image = compressedBase64;
                 if (!draftSlots[slotKey].time) {
                     draftSlots[slotKey].time = getCurrentTimeString();
@@ -1058,7 +1142,7 @@
             }
         });
 
-        // ==================== MODAL PREVIEW SCREENSHOT & HAPUS TANGGAL ====================
+        // ==================== MODAL PREVIEW SCREENSHOT / LIBUR & HAPUS TANGGAL ====================
         window.openPreviewModal = (dateStr, slotKey) => {
             const rec = allAttendanceRecords[dateStr];
             if (!rec || !rec.slots || !rec.slots[slotKey]) return;
@@ -1069,15 +1153,39 @@
             const typeLabel = meta.type === 'in' ? 'Berangkat (Masuk)' : 'Pulang';
             const dateInfo = formatIndoDate(dateStr);
 
-            document.getElementById('preview-title').textContent = `${sysName} — Absensi ${typeLabel}`;
-            document.getElementById('preview-subtitle').textContent = `${dateInfo.full} • Pukul ${slot.time || '-'}`;
-            document.getElementById('preview-image').src = slot.image;
-            document.getElementById('preview-note').textContent = `Catatan: ${slot.note || 'Tidak ada catatan'}`;
+            document.getElementById('preview-title').textContent = `${sysName} — ${typeLabel}`;
+            document.getElementById('preview-subtitle').textContent = `${dateInfo.full}${slot.time ? ` • Pukul ${slot.time}` : ''}`;
 
+            const imgEl = document.getElementById('preview-image');
+            const mediaBox = document.getElementById('preview-media-box');
             const dlBtn = document.getElementById('preview-download-btn');
-            dlBtn.href = slot.image;
-            dlBtn.download = `Bukti_${dateStr}_${typeLabel}_${sysName.replace(/\s+/g, '_')}.jpg`;
 
+            if (slot.image) {
+                imgEl.src = slot.image;
+                imgEl.classList.remove('hidden');
+                const offBadge = mediaBox.querySelector('#preview-off-badge');
+                if (offBadge) offBadge.remove();
+                dlBtn.href = slot.image;
+                dlBtn.download = `Bukti_${dateStr}_${typeLabel}_${sysName.replace(/\s+/g, '_')}.jpg`;
+                dlBtn.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                dlBtn.classList.add('hidden');
+                let offBadge = mediaBox.querySelector('#preview-off-badge');
+                if (!offBadge) {
+                    offBadge = document.createElement('div');
+                    offBadge.id = 'preview-off-badge';
+                    mediaBox.appendChild(offBadge);
+                }
+                offBadge.className = 'text-center text-amber-200 py-8';
+                offBadge.innerHTML = `
+                    <i class="fa-solid fa-umbrella-beach text-4xl text-amber-400 mb-3"></i>
+                    <p class="text-base font-bold">Ditandai Libur / Off Day</p>
+                    <p class="text-xs text-slate-300 mt-1">Tidak ada lampiran screenshot untuk slot ini.</p>
+                `;
+            }
+
+            document.getElementById('preview-note').textContent = `Catatan: ${slot.note || 'Tidak ada catatan'}`;
             document.getElementById('preview-modal').classList.remove('hidden');
         };
 
@@ -1087,7 +1195,7 @@
 
         window.askDeleteDate = (dateStr) => {
             deleteTargetDate = dateStr;
-            document.getElementById('confirm-text').textContent = `Semua 6 slot screenshot pada tanggal ${formatIndoDate(dateStr).formatted} akan dihapus permanen.`;
+            document.getElementById('confirm-text').textContent = `Semua 6 slot dokumentasi pada tanggal ${formatIndoDate(dateStr).formatted} akan dihapus permanen.`;
             document.getElementById('confirm-modal').classList.remove('hidden');
         };
 
@@ -1159,7 +1267,7 @@
             showToast('Tautan web disalin! Bagikan ke rekan kerja agar mereka dapat mendaftar & mengarsipkan absensinya.', 'success');
         });
 
-        // ==================== EXPORT PDF (GAMBAR MASUK KE DALAM SEL TABEL PER TANGGAL) ====================
+        // ==================== EXPORT PDF (GAMBAR / STATUS LIBUR MASUK KE DALAM SEL TABEL) ====================
         document.getElementById('btn-export-pdf').addEventListener('click', () => {
             const records = getFilteredMonthlyRecords();
             if (records.length === 0) {
@@ -1208,6 +1316,8 @@
                             const slot = rec.slots ? rec.slots[s.key] : null;
                             if (slot && slot.image) {
                                 row.push(`Jam: ${slot.time || '-'}`);
+                            } else if (slot && slot.isOffDay) {
+                                row.push(`LIBUR / OFF DAY\n${slot.note ? `(${slot.note})` : ''}`);
                             } else {
                                 row.push('Belum Diunggah');
                             }
@@ -1245,6 +1355,19 @@
                             5: { cellWidth: 39.5 },
                             6: { cellWidth: 39.5 }
                         },
+                        didParseCell: function(data) {
+                            if (data.section === 'body' && data.column.index >= 1 && data.column.index <= 6) {
+                                const rec = records[data.row.index];
+                                const slotMeta = SLOT_KEYS[data.column.index - 1];
+                                const slotData = rec?.slots?.[slotMeta.key];
+                                if (slotData && slotData.isOffDay && !slotData.image) {
+                                    data.cell.styles.fillColor = [254, 243, 199];
+                                    data.cell.styles.textColor = [146, 64, 14];
+                                    data.cell.styles.valign = 'middle';
+                                    data.cell.styles.fontStyle = 'bold';
+                                }
+                            }
+                        },
                         didDrawCell: function(data) {
                             if (data.section === 'body' && data.column.index >= 1 && data.column.index <= 6) {
                                 const rec = records[data.row.index];
@@ -1268,7 +1391,7 @@
 
                     const safeName = userProfile.name.replace(/[^a-zA-Z0-9]/g, '_');
                     docPdf.save(`Rekap_Absensi_${safeName}_${monthText}_${yearText}.pdf`);
-                    showToast('Dokumen PDF dengan bukti screenshot dalam tabel berhasil diunduh!', 'success');
+                    showToast('Dokumen PDF berhasil diunduh!', 'success');
                 } catch (err) {
                     console.error(err);
                     showToast('Terjadi kesalahan saat membuat PDF.', 'error');
